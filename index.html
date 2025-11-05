@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gold Luxury Republic — Loading</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --neon: #00bfff;
+  --neon-weak: rgba(0,191,255,0.14);
+  --bg-dim: rgba(0,0,0,0.55);
+  --panel-bg: rgba(6,10,20,0.44);
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background:#000;
+  color: #e6f6ff;
+  overflow:hidden;
+}
+
+/* --- Background image (static) --- */
+.bg {
+  position:fixed;
+  inset:0;
+  background-image: url("https://i.ytimg.com/vi/fni3x67nC1w/maxresdefault.jpg");
+  background-size:cover;
+  background-position:center;
+  filter: brightness(0.56) contrast(1.05);
+  z-index:0;
+}
+.bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.62) 65%);
+  mix-blend-mode:multiply;
+}
+
+/* --- Moving fog overlay --- */
+.fog{
+  position:fixed;
+  inset:0;
+  background: url('https://i.imgur.com/2rJXq2M.png') repeat;
+  opacity:0.12;
+  animation: moveFog 38s linear infinite;
+  z-index:1;
+  pointer-events:none;
+}
+@keyframes moveFog{
+  0%{ background-position:0 0; }
+  100%{ background-position:1200px 0; }
+}
+
+/* --- Layout wrapper --- */
+.wrap{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+}
+
+/* --- Neon title above logo --- */
+.title {
+  margin-top:20px;
+  font-size: clamp(28px, 4.6vw, 56px);
+  letter-spacing: 0.6px;
+  color: var(--neon);
+  font-weight:800;
+  text-align:center;
+  pointer-events:auto;
+  position:relative;
+  line-height:0.95;
+  text-shadow:
+    0 0 6px rgba(0,191,255,0.12),
+    0 0 18px rgba(0,191,255,0.18),
+    0 6px 20px rgba(0,0,0,0.6);
+}
+.title::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 48%, rgba(255,255,255,0) 100%);
+  transform:translateX(-140%);
+  mix-blend-mode:screen;
+  animation: titleShimmer 2.6s linear infinite;
+}
+@keyframes titleShimmer{
+  0% { transform: translateX(-140%); opacity:0; }
+  35% { opacity:1; }
+  65% { opacity:1; }
+  100% { transform: translateX(140%); opacity:0; }
+}
+.title .inner {
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:8px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.00), rgba(0,0,0,0.02));
+  box-shadow: 0 0 28px rgba(0,191,255,0.06) inset;
+  backdrop-filter: blur(2px);
+}
+
+/* --- Logo (no rotation, transparent PNG) --- */
+.logo {
+  margin-top:10px;
+  width:320px;
+  height:160px;
+  max-width:48vw;
+  max-height:22vw;
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:
+    drop-shadow(0 6px 18px rgba(0,190,255,0.45))
+    drop-shadow(0 0 36px rgba(0,120,255,0.10));
+  background: transparent;
+}
+.logo::before{
+  content:"";
+  position:absolute;
+  width:56%;
+  height:42%;
+  margin-top:28px;
+  border-radius:50%;
+  background: radial-gradient(circle at 50% 40%, rgba(0,191,255,0.14), rgba(0,191,255,0.04), transparent 60%);
+  filter: blur(14px);
+  z-index:1;
+  pointer-events:none;
+}
+
+/* --- Faction icons on top-right --- */
+.factions {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display:flex;
+  gap:12px;
+  flex-direction:column;
+  z-index:5;
+  pointer-events:auto;
+}
+.factions a{
+  width:72px;
+  height:72px;
+  display:block;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(10,12,14,0.65), rgba(6,6,8,0.45));
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.factions a img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.factions a:hover{
+  transform: translateY(-6px) scale(1.035);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.7), 0 0 22px rgba(0,191,255,0.14);
+  filter: saturate(1.06);
+}
+
+/* --- Rules panel left with pulsating glow --- */
+.rules {
+  position: absolute;
+  left: 20px;
+  top: 120px;
+  width: 320px;
+  max-width:36vw;
+  padding:14px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(3,6,12,0.64), rgba(3,6,12,0.36));
+  border:1px solid var(--neon-weak);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.6);
+  pointer-events:auto;
+  z-index:4;
+  backdrop-filter: blur(6px);
+  animation: glowRules 3.2s ease-in-out infinite alternate;
+}
+@keyframes glowRules{
+  0%{ box-shadow: 0 18px 48px rgba(0,191,255,0.28); border-color: rgba(0,191,255,0.14); }
+  50%{ box-shadow: 0 18px 48px rgba(0,191,255,0.48); border-color: rgba(0,191,255,0.20); }
+  100%{ box-shadow: 0 18px 48px rgba(0,191,255,0.28); border-color: rgba(0,191,255,0.14); }
+}
+.rules h3{
+  margin:0 0 10px 0;
+  font-size:15px;
+  color:#cfeeff;
+}
+.rules ul{
+  margin:0;
+  padding-left:16px;
+  font-size:13px;
+  color:#eafaff;
+  line-height:1.45;
+}
+.rules li{ margin-bottom:8px; }
+
+/* --- Info card center (optional short description under logo) --- */
+.info-card {
+  margin-top:12px;
+  padding:12px 16px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(6,10,20,0.36), rgba(6,6,8,0.22));
+  border: 1px solid rgba(0,191,255,0.08);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+  max-width:880px;
+  width:86%;
+  pointer-events:auto;
+  text-align:center;
+}
+.info-card p{
+  margin:0;
+  color:#dff6ff;
+  font-size:14px;
+  line-height:1.45;
+}
+
+/* --- Thin glowing progress bar (bottom center) --- */
+.progress-container {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42%;
+  min-width:260px;
+  max-width:980px;
+  height:6px;
+  border-radius:6px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 0 18px rgba(0,0,0,0.55), inset 0 0 12px rgba(0,0,0,0.36);
+  overflow:hidden;
+  z-index:6;
+  pointer-events:none;
+}
+.progress-track {
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.00), rgba(0,0,0,0.00));
+}
+.progress-fill {
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:0%;
+  border-radius:6px;
+  background: linear-gradient(90deg, rgba(0,191,255,0.95), rgba(0,255,255,0.9), rgba(0,191,255,0.95));
+  box-shadow:
+    0 0 12px rgba(0,191,255,0.26),
+    0 0 30px rgba(0,191,255,0.12),
+    inset 0 0 8px rgba(255,255,255,0.03);
+  overflow:visible;
+  transition: width 260ms linear;
+}
+.progress-fill::after{
+  content:"";
+  position:absolute;
+  right:-30%;
+  top:-120%;
+  width:30%;
+  height:340%;
+  transform: skewX(-18deg);
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05), rgba(255,255,255,0.12));
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  animation: sweep 2.4s linear infinite;
+  pointer-events:none;
+}
+@keyframes sweep{
+  0% { right:-40%; opacity:0; }
+  10% { opacity:0.6; }
+  50% { right:40%; opacity:0.9; }
+  90% { opacity:0.6; }
+  100% { right:140%; opacity:0; }
+}
+
+/* --- Progress meta text --- */
+.progress-meta {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42%;
+  min-width:260px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  color:rgba(255,255,255,0.78);
+  z-index:6;
+  pointer-events:none;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+}
+
+/* --- Bottom left update indicator --- */
+.update-box{
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px;
+  border-radius:8px;
+  background: rgba(0,0,0,0.42);
+  border:1px solid rgba(0,191,255,0.18);
+  box-shadow: 0 0 14px rgba(0,191,255,0.22);
+  color: var(--neon);
+  font-size:13px;
+  font-weight:600;
+  pointer-events:auto;
+  animation: glowUpdate 3.6s ease-in-out infinite alternate;
+}
+.update-box img{
+  width:22px;
+  height:22px;
+  object-fit:contain;
+  filter: drop-shadow(0 0 4px rgba(0,191,255,0.35));
+}
+@keyframes glowUpdate{
+  0%{ box-shadow:0 0 10px rgba(0,191,255,0.18); }
+  50%{ box-shadow:0 0 20px rgba(0,191,255,0.32); }
+  100%{ box-shadow:0 0 10px rgba(0,191,255,0.18); }
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width:900px){
+  .rules { display:block; left:12px; top:110px; width:280px; }
+  .factions { right:10px; top:10px; gap:10px; }
+  .factions a{ width:56px; height:56px; }
+  .logo{ width:260px; height:120px; }
+  .progress-container { width:68%; }
+  .title { font-size: clamp(22px, 6.5vw, 36px); }
+  .update-box{ bottom:8px; left:12px; font-size:12px; }
+}
+@media (max-width:520px){
+  .rules { position: static; width:92%; margin:12px auto 0 auto; left:auto; top:auto; }
+  .progress-container { bottom:30px; width:86%; }
+  .progress-meta { bottom: 8px; width:86%; }
+}
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="fog" aria-hidden="true"></div>
+
+  <div class="wrap" role="application" aria-label="Загрузка Gold Luxury Republic">
+
+    <!-- Neon Title -->
+    <div class="title"><span class="inner">Gold Luxury Republic</span></div>
+
+    <!-- Logo -->
+    <div class="logo" role="img" aria-label="Логотип Республики">
+      <img src="https://www.freepnglogos.com/uploads/star-wars-logo-29.png" alt="Логотип Республики">
+    </div>
+
+    <!-- Center info card -->
+    <div class="info-card" aria-hidden="false">
+      <p><strong>Добро пожаловать на Gold Luxury Republic</strong> — ролевой сервер Республики. Атмосфера джедаев и клонов, дружественное сообщество и продуманные правила. Приятной игры!</p>
+    </div>
+
+    <!-- Faction icons -->
+    <div class="factions" aria-hidden="false">
+      <a href="https://i.ytimg.com/vi/GCkqrFGvvjU/hqdefault.jpg" target="_blank" title="91"><img src="https://i.ytimg.com/vi/GCkqrFGvvjU/hqdefault.jpg" alt="91"></a>
+      <a href="https://i.pinimg.com/1200x/d9/33/1f/d9331ffab61550de072846911ad831f3.jpg" target="_blank" title="СТ"><img src="https://i.pinimg.com/1200x/d9/33/1f/d9331ffab61550de072846911ad831f3.jpg" alt="СТ"></a>
+      <a href="https://i.pinimg.com/736x/f3/43/9d/f3439db5338700760aab035150f06280.jpg" target="_blank" title="21"><img src="https://i.pinimg.com/736x/f3/43/9d/f3439db5338700760aab035150f06280.jpg" alt="21"></a>
+      <a href="https://i.pinimg.com/736x/bd/ff/e4/bdffe428bbb4e35d9b8b1ab6b6743eb0.jpg" target="_blank" title="Гвардия"><img src="https://i.pinimg.com/736x/bd/ff/e4/bdffe428bbb4e35d9b8b1ab6b6743eb0.jpg" alt="Гвардия"></a>
+    </div>
+
+    <!-- Rules -->
+    <aside class="rules" role="complementary" aria-label="Правила сервера">
+      <h3>Правила сервера</h3>
+      <ul>
+        <li>✅ Уважайте друг друга — критика должна быть конструктивной, оскорбления запрещены.</li>
+        <li>🌍 Дружелюбная атмосфера — создаем комфортное пространство для всех.</li>
+        <li>🤝 Помогайте новичкам — мы все когда-то были новичками.</li>
+        <li style="margin-top:8px; font-weight:700;">2) Запрещено</li>
+        <li>❌ Реклама без разрешения (другие серверы, проекты, соцсети).</li>
+        <li>❌ Дискриминация (расизм, сексизм, ксенофобия и т.д.).</li>
+        <li>❌ Распространение личной информации (своей или других пользователей).</li>
+        <li>❌ Обход банов (создание альтернативных аккаунтов).</li>
+      </ul>
+    </aside>
+
+    <!-- Progress bar -->
+    <div class="progress-container" aria-hidden="false" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-track"></div>
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-meta" aria-hidden="false">
+      <div id="statusText">Инициализация...</div>
+      <div id="percentText">0%</div>
+    </div>
+
+    <!-- Bottom left update -->
+    <div class="update-box">
+      <img src="https://wallpapers.com/images/high/r2-d2-line-art-illustration-jym7fi44d1p7jhde.png" alt="R2-D2">
+      <span>Обновление 1.4</span>
+    </div>
+
+  </div>
+
+<script>
+(function(){
+  const fill = document.getElementById('progressFill');
+  const pctText = document.getElementById('percentText');
+  const status = document.getElementById('statusText');
+
+  const states = [
+    "Загрузка ресурсов...",
+    "Загрузка моделей и текстур...",
+    "Подключение скриптов...",
+    "Применение конфигурации сервера...",
+    "Формирование окружения...",
+    "Оптимизация и проверка...",
+    "Завершение..."
+  ];
+
+  let pct = 0;
+  let stepIndex = 0;
+
+  function step(){
+    let remaining = 100 - pct;
+    let jitter = Math.random() * 2.4;
+    let add = Math.max(0.6, Math.min(8, remaining * (0.04 + Math.random()*0.08) + jitter));
+    if (pct > 88) add = Math.max(0.4, add * 0.22);
+    pct = Math.min(100, +(pct + add).toFixed(2));
+
+    fill.style.width = pct + '%';
+    pctText.textContent = Math.floor(pct) + '%';
+
+    const idx = Math.min(states.length - 1, Math.floor(pct / (100 / states.length)));
+    if (idx !== stepIndex) { stepIndex = idx; status.textContent = states[idx]; }
+
+    if (pct < 100) {
+      const next = 160 + Math.random() * 420;
+      setTimeout(step, next);
+      document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', Math.floor(pct));
+    } else {
+      status.textContent = "Готово — добро пожаловать!";
+      document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', 100);
+      fill.style.boxShadow = "0 0 28px rgba(0,255,220,0.32), 0 0 46px rgba(0,191,255,0.18)";
+    }
+  }
+  setTimeout(step, 700);
+
+  (function pulse(){
+    const pc = document.querySelector('.progress-container');
+    let dir = 1;
+    setInterval(()=>{
+      pc.style.boxShadow = dir>0
+        ? '0 0 20px rgba(0,191,255,0.08)'
+        : '0 0 12px rgba(0,191,255,0.04)';
+      dir = -dir;
+    }, 1200);
+  })();
+
+})();
+</script>
+</body>
+</html>
